@@ -1,20 +1,22 @@
 // ===========================
 // CONFIGURATION
 // ===========================
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+  ? "http://127.0.0.1:5000"
+  : "https://sleep-disorder-prediction-api-lg5n.onrender.com";
 
 // ===========================
 // DOM REFERENCES
 // ===========================
-const userInput     = document.getElementById("userInput");
-const sendBtn       = document.getElementById("sendBtn");
-const messages      = document.getElementById("messages");
+const userInput = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+const messages = document.getElementById("messages");
 const chatContainer = document.getElementById("chatContainer");
-const emptyState    = document.getElementById("emptyState");
-const newChatBtn    = document.getElementById("newChatBtn");
-const historyList   = document.getElementById("historyList");
+const emptyState = document.getElementById("emptyState");
+const newChatBtn = document.getElementById("newChatBtn");
+const historyList = document.getElementById("historyList");
 const sidebarToggle = document.getElementById("sidebarToggle");
-const sidebar       = document.getElementById("sidebar");
+const sidebar = document.getElementById("sidebar");
 
 // ===========================
 // STATE
@@ -27,11 +29,11 @@ let accumulatedFields = {}; // stores partial fields across messages
 // REFERENCE PANEL
 // ===========================
 const refToggle = document.getElementById("refToggle");
-const refPanel  = document.getElementById("refPanel");
-const refClose  = document.getElementById("refClose");
+const refPanel = document.getElementById("refPanel");
+const refClose = document.getElementById("refClose");
 
 refToggle.addEventListener("click", () => refPanel.classList.toggle("open"));
-refClose.addEventListener("click",  () => refPanel.classList.remove("open"));
+refClose.addEventListener("click", () => refPanel.classList.remove("open"));
 
 // ===========================
 // AUTO-RESIZE TEXTAREA
@@ -282,11 +284,11 @@ function buildIncompleteMessage(data) {
       <p style="font-size: 13px; color: var(--text-dim); margin-top: 8px;">Dados coletados até agora:</p>
       <div class="fields-grid">
         ${Object.entries(accumulatedFields).map(([k, v]) =>
-          `<div class="field-item">
+      `<div class="field-item">
             <span class="field-key">${k}</span>
             <span class="field-val">${v}</span>
           </div>`
-        ).join("")}
+    ).join("")}
       </div>
     `;
   }
